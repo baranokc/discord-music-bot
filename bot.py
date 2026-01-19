@@ -10,7 +10,8 @@ bot = commands.Bot(command_prefix="-", intents=intents)
 ydl_opts = {"format": "bestaudio/best","noplaylist": True,}
 
 ffmpeg_options = {
-    'before_options': '-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5'
+    'before_options': '-reconnect 1 -reconnect_streamed 1 -reconnect_delay_max 5',
+    'options': '-vn -b:a 96k'
 }
 
 @bot.event
@@ -44,7 +45,16 @@ async def play(ctx, *, search):
 async def leave(ctx):
     await ctx.voice_client.disconnect()
 
+@bot.command()
+async def stop(ctx):
+    if ctx.voice_client.is_playing():
+        ctx.voice_client.stop()
+        await ctx.message.add_reaction("😢")
+    else:
+        await ctx.send("I'm not playing music so I can't stop sorry")
+
 bot.run("YOUR_BOT_TOKEN")
+
 
 
 
